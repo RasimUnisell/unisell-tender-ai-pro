@@ -9,11 +9,11 @@ st.markdown("""
 <style>
 .block-container {padding-top: 1.6rem; max-width: 1450px}
 h1,h2,h3 {letter-spacing: -.02em}
-[data-testid="stMetric"] {background:#f3f6fa;border:1px solid #e2e8f0;border-radius:12px;padding:14px}
+[data-testid="stMetric"] {background:transparent;border:1px solid rgba(128,128,128,.35);border-radius:12px;padding:14px}
 </style>
 """, unsafe_allow_html=True)
 st.title("📡 UNISELL TENDER AI PRO")
-st.caption("Açıq satınalma mənbələri üçün ödənişsiz kəşf və ilkin uyğunluq paneli · MVP v0.1")
+st.caption("Açıq satınalma mənbələri üçün ödənişsiz kəşf və ilkin uyğunluq paneli · MVP v0.1.1")
 st.warning("Diqqət: bu paneldəki avtomatik nəticələr yalnız namizəd elan keçidləridir. Aktivlik, tarix, məbləğ və uyğunluq rəsmi səhifədə yoxlanmalıdır. Ödənişli portallara giriş təmin edilmir.")
 
 @st.cache_data(ttl=1800, show_spinner=False)
@@ -39,7 +39,7 @@ if page == "Tender paneli":
     frame = pd.DataFrame(all_rows)
     a,b,c,d = st.columns(4)
     a.metric("Namizəd keçid", len(found))
-    b.metric("IT uyğunluğu", sum(bool(relevance(str(x.get("Başlıq","")))) for x in all_rows))
+    b.metric("IT uyğunluğu", sum(x.get("Uyğunluq") == "Uyğundur" for x in all_rows))
     c.metric("Əl ilə daxil edilən", len(st.session_state.manual))
     d.metric("Mənbə", len(SOURCES))
     st.subheader("Tender axtarışı")
