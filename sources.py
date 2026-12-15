@@ -13,3 +13,10 @@ KEYWORDS = {
     "Kibertəhlükəsizlik": ["firewall","cyber","security","siem","soc","backup","endpoint","kibertəhlükəsizlik","təhlükəsizlik","информационн"],
     "CCTV və rabitə": ["camera","cctv","video surveillance","access control","kamera","müşahidə","telecom","telekommunikasiya","ip telefoniya","видеонаблюден"],
 }
+
+# Dedicated print procurement categories (AZ / EN / RU)
+KEYWORDS.update({
+    "Printer və çoxfunksiyalı cihazlar": ["printer","принтер","mfp","multifunction","çoxfunksiyalı","çox funksiyalı","мфу","plotter","плоттер","kopirayter","photocopier","surətçıxarma","kseroks","ксерокс","çap cihazı"],
+    "Kartric, toner və mürəkkəb": ["kartric","kartridj","katric","kartrij","kartic","cartridge","картридж","toner","тонер","mürəkkəb","ink cartridge","ink bottle","чернила","drum unit","фотобарабан","kartric dolumu","заправка"],
+    "Çap avadanlığı və servis": ["çap avadan","çap xidm","çap material","çap qurğu","printing equipment","printing supplies","print service","printer maintenance","printer repair","printer servis","printer təmir","fuser","печатающ","печатное оборудование","ремонт принтер","расходные материалы","skaner","scanner","сканер","etiket printer","label printer","thermal printer","termal printer"],
+})
