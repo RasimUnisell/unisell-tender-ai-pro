@@ -13,7 +13,7 @@ h1,h2,h3 {letter-spacing: -.02em}
 </style>
 """, unsafe_allow_html=True)
 st.title("📡 UNISELL TENDER AI PRO")
-st.caption("Açıq satınalma mənbələri üçün ödənişsiz kəşf və ilkin uyğunluq paneli · MVP v0.1.1")
+st.caption("Açıq satınalma mənbələri üçün ödənişsiz kəşf və ilkin uyğunluq paneli · MVP v0.2")
 st.warning("Diqqət: bu paneldəki avtomatik nəticələr yalnız namizəd elan keçidləridir. Aktivlik, tarix, məbləğ və uyğunluq rəsmi səhifədə yoxlanmalıdır. Ödənişli portallara giriş təmin edilmir.")
 
 @st.cache_data(ttl=1800, show_spinner=False)
@@ -35,10 +35,14 @@ with st.sidebar:
 if page == "Tender paneli":
     with st.spinner("Açıq mənbələr yoxlanılır..."):
         found, statuses = scan()
-    all_rows = found + st.session_state.manual
+    from datetime import date
+    today = date.today().isoformat()
+    current = [r for r in found + st.session_state.manual if r.get("Son tarix","") >= today]
+    show_unverified = st.sidebar.checkbox("Tarixi təsdiqlənməmiş keçidlər (arxiv daxil ola bilər)", value=False)
+    all_rows = found + st.session_state.manual if show_unverified else current
     frame = pd.DataFrame(all_rows)
     a,b,c,d = st.columns(4)
-    a.metric("Namizəd keçid", len(found))
+    a.metric("Göstərilən elan", len(all_rows))
     b.metric("IT uyğunluğu", sum(x.get("Uyğunluq") == "Uyğundur" for x in all_rows))
     c.metric("Əl ilə daxil edilən", len(st.session_state.manual))
     d.metric("Mənbə", len(SOURCES))
