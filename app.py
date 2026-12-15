@@ -2,7 +2,7 @@ import io
 import pandas as pd
 import streamlit as st
 from collector import collect_all, relevance
-from sources import SOURCES, KEYWORDS, INDUSTRIES
+from sources import SOURCES, KEYWORDS, INDUSTRIES, PENDING_ORGANIZATIONS
 
 st.set_page_config(page_title="UNISELL TENDER AI PRO", page_icon="📡", layout="wide")
 st.markdown("""
@@ -30,7 +30,7 @@ div[data-testid="stExpander"] {border-color:#40516a}
 </style>
 """, unsafe_allow_html=True)
 st.markdown('<div class="brand"><span>UNISELL / PROCUREMENT INTELLIGENCE</span><h1>TENDER AI PRO</h1><p>AZERBAIJAN · PROCUREMENT INTELLIGENCE</p></div>', unsafe_allow_html=True)
-st.caption("Açıq satınalma mənbələri üçün ödənişsiz kəşf və ilkin uyğunluq paneli · INTELLIGENCE · v0.5")
+st.caption("Açıq satınalma mənbələri üçün ödənişsiz kəşf və ilkin uyğunluq paneli · INTELLIGENCE · v0.5.1")
 st.warning("Diqqət: bu paneldəki avtomatik nəticələr yalnız namizəd elan keçidləridir. Aktivlik, tarix, məbləğ və uyğunluq rəsmi səhifədə yoxlanmalıdır. Ödənişli portallara giriş təmin edilmir.")
 
 @st.cache_data(ttl=1800, show_spinner=False)
@@ -138,6 +138,9 @@ elif page == "Açıq mənbələr":
             st.markdown(f"**{source['name']}** · {source.get('industry', source['sector'])}")
             st.link_button("Mənbəni aç", source["url"])
             st.caption("Avtomatik HTML kəşfi (yoxlanmamış)" if source["mode"] == "html" else "Təşkilatın saytı / əl ilə yoxlama; avtomatik tender axını təsdiqlənməyib")
+    with st.expander("Əlavə təşkilatlar — satınalma mənbəyi araşdırılmalıdır"):
+        st.write(", ".join(PENDING_ORGANIZATIONS))
+        st.caption("Bu siyahı aktiv tender və ya avtomatik inteqrasiya deyil.")
 elif page == "Əl ilə elan əlavə et":
     st.subheader("Açıq elan əlavə et")
     st.caption("Bu məlumatlar yalnız cari Streamlit sessiyasında saxlanır. Sessiya bitdikdə itə bilər.")
