@@ -30,7 +30,7 @@ div[data-testid="stExpander"] {border-color:#40516a}
 </style>
 """, unsafe_allow_html=True)
 st.markdown('<div class="brand"><span>UNISELL / PROCUREMENT INTELLIGENCE</span><h1>TENDER AI PRO</h1><p>AZERBAIJAN · PROCUREMENT INTELLIGENCE</p></div>', unsafe_allow_html=True)
-st.caption("Açıq satınalma mənbələri üçün ödənişsiz kəşf və ilkin uyğunluq paneli · INTELLIGENCE · v0.4")
+st.caption("Açıq satınalma mənbələri üçün ödənişsiz kəşf və ilkin uyğunluq paneli · INTELLIGENCE · v0.4.1")
 st.warning("Diqqət: bu paneldəki avtomatik nəticələr yalnız namizəd elan keçidləridir. Aktivlik, tarix, məbləğ və uyğunluq rəsmi səhifədə yoxlanmalıdır. Ödənişli portallara giriş təmin edilmir.")
 
 @st.cache_data(ttl=1800, show_spinner=False)
@@ -54,6 +54,12 @@ if page == "Tender paneli":
         found, statuses = scan()
     found = found + [{"ID":"2026/AT/06104/V1","Başlıq":"2027-ci il üzrə server, kompüter, rabitə və proqram təminatına texniki xidmət","Qurum/Mənbə":"Dövlət Vergi Xidməti","Sektor":"Dövlət","Kateqoriya":"Server və şəbəkə, Proqram təminatı","Uyğunluq":"Uyğundur","Status":"İkinci mənbədə aktiv; rəsmi yoxlama tələb olunur","Dərc tarixi":"2026-12-10","Son tarix":"2027-01-12","URL":"https://gbaru.com/az/etender/363210","Aşkar edilib (UTC)":"2026-12-15"},{"ID":"afb-20261211","Başlıq":"Lenovo serverləri və Nutanix proqram təminatı üzrə illik texniki dəstək","Qurum/Mənbə":"AFB Bank","Sektor":"Özəl sektor","Kateqoriya":"Server və şəbəkə, Proqram təminatı","Uyğunluq":"Uyğundur","Status":"Sənəd qəbulu 18 dekabr 17:00; elan tarixi 21 dekabr göstərir, dəqiqləşdirin","Dərc tarixi":"2026-12-11","Son tarix":"2026-12-18","URL":"https://mail.banco.az/az/news/afb-bank-tender-elan-edir","Aşkar edilib (UTC)":"2026-12-15"}]
     found += [{"ID":"abb-20261210","Başlıq":"HP serverlərin satın alınması","Qurum/Mənbə":"ABB","Sektor":"Özəl sektor","Kateqoriya":"Server və şəbəkə","Uyğunluq":"Uyğundur","Status":"Rəsmi elan; 15:00","Dərc tarixi":"2026-12-10","Son tarix":"2026-12-21","URL":"https://abb-bank.az/en/haqqimizda/satinalmalar/musabiqelerin-elani/bank-terefinden-hp-serverlerin-satin-alinmasi-10122026","Aşkar edilib (UTC)":"2026-12-15"},{"ID":"adif-20261125","Başlıq":"34 ədəd kompüter və çap avadanlığı","Qurum/Mənbə":"Əmanətlərin Sığortalanması Fondu","Sektor":"Dövlət","Kateqoriya":"Kompüter və periferik","Uyğunluq":"Uyğundur","Status":"Rəsmi elan; 12:00","Dərc tarixi":"2026-11-25","Son tarix":"2026-12-21","URL":"https://adif.gov.az/az/sale/","Aşkar edilib (UTC)":"2026-12-15"},{"ID":"2026/AT/06079/V1","Başlıq":"Şəbəkə, server infrastrukturu və turniket avadanlığı","Qurum/Mənbə":"Azərbaycan Texnologiya Universiteti","Sektor":"Dövlət","Kateqoriya":"Server və şəbəkə","Uyğunluq":"Uyğundur","Status":"İkinci mənbə; qalan günlərdən hesablanıb","Dərc tarixi":"2026-12-08","Son tarix":"2026-12-30","URL":"https://gbaru.com/en/etender?page=7","Aşkar edilib (UTC)":"2026-12-15"},{"ID":"2026/AT/06105/V1","Başlıq":"Videonəzarət, səsyazma və giriş sistemlərinə texniki xidmət","Qurum/Mənbə":"Milli Məclis","Sektor":"Dövlət","Kateqoriya":"CCTV və rabitə","Uyğunluq":"Uyğundur","Status":"İkinci mənbə; qalan günlərdən hesablanıb","Dərc tarixi":"2026-12-10","Son tarix":"2027-01-05","URL":"https://gbaru.com/en/etender?page=7","Aşkar edilib (UTC)":"2026-12-15"},{"ID":"2026/AT/06106/V1","Başlıq":"Printer və skaner texniki xidməti","Qurum/Mənbə":"Milli Məclis","Sektor":"Dövlət","Kateqoriya":"Kompüter və periferik","Uyğunluq":"Uyğundur","Status":"İkinci mənbə; qalan günlərdən hesablanıb","Dərc tarixi":"2026-12-10","Son tarix":"2027-01-05","URL":"https://gbaru.com/en/etender?page=7","Aşkar edilib (UTC)":"2026-12-15"},{"ID":"2026/AT/06130/V1","Başlıq":"Uptime Institute Tier 2 Design sertifikatı","Qurum/Mənbə":"Mərkəzi Bank","Sektor":"Dövlət","Kateqoriya":"Server və şəbəkə","Uyğunluq":"Uyğundur","Status":"İkinci mənbə; qalan günlərdən hesablanıb","Dərc tarixi":"2026-12-11","Son tarix":"2027-01-11","URL":"https://gbaru.com/az/etender?page=10","Aşkar edilib (UTC)":"2026-12-15"}]
+    for record in found + st.session_state.manual:
+        matches = relevance(record.get("Başlıq", ""))
+        existing = [x.strip() for x in record.get("Kateqoriya", "").split(",") if x.strip() and x.strip() != "Digər"]
+        if matches:
+            record["Kateqoriya"] = ", ".join(dict.fromkeys(existing + matches))
+            record["Uyğunluq"] = "Uyğundur"
     from datetime import date
     today = date.today().isoformat()
     current = [r for r in found + st.session_state.manual if r.get("Son tarix","") >= today]
@@ -78,8 +84,8 @@ if page == "Tender paneli":
             frame=frame[mask]
         if sector != "Hamısı": frame=frame[frame["Sektor"] == sector]
         if only_it: frame=frame[frame["Uyğunluq"] == "Uyğundur"]
-        cats = st.multiselect("Kateqoriya", sorted(frame["Kateqoriya"].unique().tolist()))
-        if cats: frame = frame[frame["Kateqoriya"].isin(cats)]
+        cats = st.multiselect("Kateqoriya", sorted(set(KEYWORDS) | {x.strip() for value in frame["Kateqoriya"] for x in value.split(",")}))
+        if cats: frame = frame[frame["Kateqoriya"].apply(lambda value: bool(set(x.strip() for x in value.split(",")) & set(cats)))]
         frame["Qalan gün"] = (pd.to_datetime(frame["Son tarix"], errors="coerce") - pd.Timestamp(today)).dt.days
         frame["Prioritet"] = frame["Qalan gün"].apply(lambda n: "Təcili" if pd.notna(n) and 0 <= n <= 3 else "Yüksək" if pd.notna(n) and 3 < n <= 7 else "Planlaşdır" if pd.notna(n) and n > 7 else "Yoxlanmalıdır")
         f1,f2 = st.columns(2)
