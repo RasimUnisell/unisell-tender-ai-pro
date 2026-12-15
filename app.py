@@ -11,6 +11,13 @@ st.markdown("""
 h1,h2,h3 {letter-spacing: -.02em}
 [data-testid="stAppViewContainer"] {background:#0b1320;color:#e9edf5}
 [data-testid="stSidebar"] {background:#101d2e}
+[data-testid="stSidebar"] label,[data-testid="stSidebar"] p,[data-testid="stSidebar"] h2,[data-testid="stAppViewContainer"] label,[data-testid="stAppViewContainer"] p {color:#e5eaf2}
+[data-testid="stHeader"] {background:#0b1320}
+[data-testid="stCaptionContainer"] p {color:#aabbd0}
+[data-testid="stMetricValue"] {font-variant-numeric:tabular-nums}
+.brand h1 {letter-spacing:-1px}
+div[data-testid="stExpander"] {border-color:#40516a}
+
 [data-testid="stMetric"] {background:#142338;border:1px solid #625438;border-radius:14px;padding:20px}
 [data-testid="stMetric"] * {color:#f0dfb3 !important}
 .brand {background:linear-gradient(120deg,#152b45,#0e1828);border:1px solid #8b7448;border-radius:18px;padding:28px;margin-bottom:16px}
@@ -22,8 +29,8 @@ h1,h2,h3 {letter-spacing: -.02em}
 
 </style>
 """, unsafe_allow_html=True)
-st.markdown('<div class="brand"><span>UNISELL / PROCUREMENT INTELLIGENCE</span><h1>TENDER AI PRO</h1><p>AZERBAIJAN · MARKET INTELLIGENCE · 2026 / 2027</p></div>', unsafe_allow_html=True)
-st.caption("Açıq satınalma mənbələri üçün ödənişsiz kəşf və ilkin uyğunluq paneli · INTELLIGENCE · v0.3")
+st.markdown('<div class="brand"><span>UNISELL / PROCUREMENT INTELLIGENCE</span><h1>TENDER AI PRO</h1><p>AZERBAIJAN · PROCUREMENT INTELLIGENCE</p></div>', unsafe_allow_html=True)
+st.caption("Açıq satınalma mənbələri üçün ödənişsiz kəşf və ilkin uyğunluq paneli · INTELLIGENCE · v0.4")
 st.warning("Diqqət: bu paneldəki avtomatik nəticələr yalnız namizəd elan keçidləridir. Aktivlik, tarix, məbləğ və uyğunluq rəsmi səhifədə yoxlanmalıdır. Ödənişli portallara giriş təmin edilmir.")
 
 @st.cache_data(ttl=1800, show_spinner=False)
@@ -56,11 +63,14 @@ if page == "Tender paneli":
     a,b,c,d = st.columns(4)
     a.metric("Göstərilən elan", len(all_rows))
     b.metric("IT uyğunluğu", sum(x.get("Uyğunluq") == "Uyğundur" for x in all_rows))
-    c.metric("Əl ilə daxil edilən", len(st.session_state.manual))
+    c.metric("7 gün ərzində bitir", sum(today <= r.get("Son tarix","") <= (date.today() + __import__("datetime").timedelta(days=7)).isoformat() for r in current))
     d.metric("Mənbə", len(SOURCES))
     st.subheader("Market opportunities / Tender axtarışı")
-    q = st.text_input("Açar söz, məhsul və ya təşkilat", placeholder="server, CCTV, Microsoft, firewall...")
-    sector = st.selectbox("Sektor", ["Hamısı","Dövlət","Özəl sektor","Beynəlxalq"])
+    search_col, sector_col = st.columns([2,1])
+    with search_col:
+        q = st.text_input("Açar söz, məhsul və ya təşkilat", placeholder="server, CCTV, Microsoft, firewall...")
+    with sector_col:
+        sector = st.selectbox("Sektor", ["Hamısı","Dövlət","Özəl sektor","Beynəlxalq"])
     only_it = st.checkbox("Yalnız IT uyğun olanlar", value=True)
     if not frame.empty:
         if q:
@@ -71,8 +81,36 @@ if page == "Tender paneli":
         cats = st.multiselect("Kateqoriya", sorted(frame["Kateqoriya"].unique().tolist()))
         if cats: frame = frame[frame["Kateqoriya"].isin(cats)]
         frame["Qalan gün"] = (pd.to_datetime(frame["Son tarix"], errors="coerce") - pd.Timestamp(today)).dt.days
-        st.caption(f"{len(frame)} nəticə · rəqəmlər portalın canlı tender statistikası deyil")
-        st.dataframe(frame, use_container_width=True, hide_index=True, column_config={"URL":st.column_config.LinkColumn("Elan mənbəyi")})
+        frame["Prioritet"] = frame["Qalan gün"].apply(lambda n: "Təcili" if pd.notna(n) and 0 <= n <= 3 else "Yüksək" if pd.notna(n) and 3 < n <= 7 else "Planlaşdır" if pd.notna(n) and n > 7 else "Yoxlanmalıdır")
+        f1,f2 = st.columns(2)
+        with f1:
+            priority = st.multiselect("Prioritet", ["Təcili","Yüksək","Planlaşdır","Yoxlanmalıdır"])
+        with f2:
+            order = st.selectbox("Sıralama", ["Son tarix (yaxın)","Son tarix (uzaq)","Təşkilat"])
+        if priority: frame = frame[frame["Prioritet"].isin(priority)]
+        frame = frame.sort_values("Qurum/Mənbə" if order == "Təşkilat" else "Son tarix", ascending=order != "Son tarix (uzaq)")
+        st.caption(f"{len(frame)} nəticə · mənbədə təsdiqlənməlidir")
+        overview, analytics, details = st.tabs(["Tender siyahısı","Bazar analitikası","Elan kartları"])
+        with analytics:
+            if not frame.empty:
+                left,right = st.columns(2)
+                with left:
+                    st.markdown("**Sektor bölgüsü**")
+                    st.bar_chart(frame["Sektor"].value_counts())
+                with right:
+                    st.markdown("**Kateqoriya bölgüsü**")
+                    st.bar_chart(frame["Kateqoriya"].value_counts())
+        with details:
+            for _, item in frame.iterrows():
+                with st.container(border=True):
+                    st.markdown("**" + str(item["Başlıq"]) + "**")
+                    st.caption(str(item["Qurum/Mənbə"]) + " · " + str(item["Sektor"]))
+                    st.write("Son tarix:", item["Son tarix"], " | ", item["Prioritet"])
+                    st.caption(str(item["Status"]))
+                    st.link_button("Mənbəni yoxla", item["URL"])
+        with overview:
+            st.dataframe(frame, use_container_width=True, hide_index=True, column_order=["Prioritet","Başlıq","Qurum/Mənbə","Son tarix","Qalan gün","Sektor","Kateqoriya","Status","URL"], column_config={"URL":st.column_config.LinkColumn("Elan mənbəyi"),"Qalan gün":st.column_config.NumberColumn("Qalan gün",format="%d")})
+
         out=io.BytesIO()
         with pd.ExcelWriter(out, engine="openpyxl") as writer:
             frame.to_excel(writer, index=False, sheet_name="Tenderlər")
