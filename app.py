@@ -13,7 +13,7 @@ h1,h2,h3 {letter-spacing: -.02em}
 </style>
 """, unsafe_allow_html=True)
 st.title("📡 UNISELL TENDER AI PRO")
-st.caption("Açıq satınalma mənbələri üçün ödənişsiz kəşf və ilkin uyğunluq paneli · MVP v0.2")
+st.caption("Açıq satınalma mənbələri üçün ödənişsiz kəşf və ilkin uyğunluq paneli · MVP v0.2.1")
 st.warning("Diqqət: bu paneldəki avtomatik nəticələr yalnız namizəd elan keçidləridir. Aktivlik, tarix, məbləğ və uyğunluq rəsmi səhifədə yoxlanmalıdır. Ödənişli portallara giriş təmin edilmir.")
 
 @st.cache_data(ttl=1800, show_spinner=False)
@@ -35,6 +35,7 @@ with st.sidebar:
 if page == "Tender paneli":
     with st.spinner("Açıq mənbələr yoxlanılır..."):
         found, statuses = scan()
+    found = found + [{"ID":"2026/AT/06104/V1","Başlıq":"2027-ci il üzrə server, kompüter, rabitə və proqram təminatına texniki xidmət","Qurum/Mənbə":"Dövlət Vergi Xidməti","Sektor":"Dövlət","Kateqoriya":"Server və şəbəkə, Proqram təminatı","Uyğunluq":"Uyğundur","Status":"İkinci mənbədə aktiv; rəsmi yoxlama tələb olunur","Dərc tarixi":"2026-12-10","Son tarix":"2027-01-12","URL":"https://gbaru.com/az/etender/363210","Aşkar edilib (UTC)":"2026-12-15"},{"ID":"afb-20261211","Başlıq":"Lenovo serverləri və Nutanix proqram təminatı üzrə illik texniki dəstək","Qurum/Mənbə":"AFB Bank","Sektor":"Özəl sektor","Kateqoriya":"Server və şəbəkə, Proqram təminatı","Uyğunluq":"Uyğundur","Status":"Sənəd qəbulu 18 dekabr 17:00; elan tarixi 21 dekabr göstərir, dəqiqləşdirin","Dərc tarixi":"2026-12-11","Son tarix":"2026-12-18","URL":"https://mail.banco.az/az/news/afb-bank-tender-elan-edir","Aşkar edilib (UTC)":"2026-12-15"}]
     from datetime import date
     today = date.today().isoformat()
     current = [r for r in found + st.session_state.manual if r.get("Son tarix","") >= today]
@@ -57,7 +58,7 @@ if page == "Tender paneli":
         if sector != "Hamısı": frame=frame[frame["Sektor"] == sector]
         if only_it: frame=frame[frame["Uyğunluq"] == "Uyğundur"]
         st.caption(f"{len(frame)} nəticə · rəqəmlər portalın canlı tender statistikası deyil")
-        st.dataframe(frame, use_container_width=True, hide_index=True, column_config={"URL":st.column_config.LinkColumn("Rəsmi elan keçidi")})
+        st.dataframe(frame, use_container_width=True, hide_index=True, column_config={"URL":st.column_config.LinkColumn("Elan mənbəyi")})
         out=io.BytesIO()
         with pd.ExcelWriter(out, engine="openpyxl") as writer:
             frame.to_excel(writer, index=False, sheet_name="Tenderlər")
