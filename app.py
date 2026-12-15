@@ -9,11 +9,21 @@ st.markdown("""
 <style>
 .block-container {padding-top: 1.6rem; max-width: 1450px}
 h1,h2,h3 {letter-spacing: -.02em}
-[data-testid="stMetric"] {background:transparent;border:1px solid rgba(128,128,128,.35);border-radius:12px;padding:14px}
+[data-testid="stAppViewContainer"] {background:#0b1320;color:#e9edf5}
+[data-testid="stSidebar"] {background:#101d2e}
+[data-testid="stMetric"] {background:#142338;border:1px solid #625438;border-radius:14px;padding:20px}
+[data-testid="stMetric"] * {color:#f0dfb3 !important}
+.brand {background:linear-gradient(120deg,#152b45,#0e1828);border:1px solid #8b7448;border-radius:18px;padding:28px;margin-bottom:16px}
+.brand span {color:#d7b879;font-size:12px;letter-spacing:3px}
+.brand h1 {color:#f4e6c7;font-size:42px;margin:8px 0}
+.brand p {color:#aabbd0;letter-spacing:2px;font-size:12px}
+[data-testid="stAppViewContainer"] h2,[data-testid="stAppViewContainer"] h3 {color:#e8d5aa}
+.stButton button,.stDownloadButton button {border:1px solid #b89a60;border-radius:9px}
+
 </style>
 """, unsafe_allow_html=True)
-st.title("📡 UNISELL TENDER AI PRO")
-st.caption("Açıq satınalma mənbələri üçün ödənişsiz kəşf və ilkin uyğunluq paneli · MVP v0.2.1")
+st.markdown('<div class="brand"><span>UNISELL / PROCUREMENT INTELLIGENCE</span><h1>TENDER AI PRO</h1><p>AZERBAIJAN · MARKET INTELLIGENCE · 2026 / 2027</p></div>', unsafe_allow_html=True)
+st.caption("Açıq satınalma mənbələri üçün ödənişsiz kəşf və ilkin uyğunluq paneli · INTELLIGENCE · v0.3")
 st.warning("Diqqət: bu paneldəki avtomatik nəticələr yalnız namizəd elan keçidləridir. Aktivlik, tarix, məbləğ və uyğunluq rəsmi səhifədə yoxlanmalıdır. Ödənişli portallara giriş təmin edilmir.")
 
 @st.cache_data(ttl=1800, show_spinner=False)
@@ -36,18 +46,19 @@ if page == "Tender paneli":
     with st.spinner("Açıq mənbələr yoxlanılır..."):
         found, statuses = scan()
     found = found + [{"ID":"2026/AT/06104/V1","Başlıq":"2027-ci il üzrə server, kompüter, rabitə və proqram təminatına texniki xidmət","Qurum/Mənbə":"Dövlət Vergi Xidməti","Sektor":"Dövlət","Kateqoriya":"Server və şəbəkə, Proqram təminatı","Uyğunluq":"Uyğundur","Status":"İkinci mənbədə aktiv; rəsmi yoxlama tələb olunur","Dərc tarixi":"2026-12-10","Son tarix":"2027-01-12","URL":"https://gbaru.com/az/etender/363210","Aşkar edilib (UTC)":"2026-12-15"},{"ID":"afb-20261211","Başlıq":"Lenovo serverləri və Nutanix proqram təminatı üzrə illik texniki dəstək","Qurum/Mənbə":"AFB Bank","Sektor":"Özəl sektor","Kateqoriya":"Server və şəbəkə, Proqram təminatı","Uyğunluq":"Uyğundur","Status":"Sənəd qəbulu 18 dekabr 17:00; elan tarixi 21 dekabr göstərir, dəqiqləşdirin","Dərc tarixi":"2026-12-11","Son tarix":"2026-12-18","URL":"https://mail.banco.az/az/news/afb-bank-tender-elan-edir","Aşkar edilib (UTC)":"2026-12-15"}]
+    found += [{"ID":"abb-20261210","Başlıq":"HP serverlərin satın alınması","Qurum/Mənbə":"ABB","Sektor":"Özəl sektor","Kateqoriya":"Server və şəbəkə","Uyğunluq":"Uyğundur","Status":"Rəsmi elan; 15:00","Dərc tarixi":"2026-12-10","Son tarix":"2026-12-21","URL":"https://abb-bank.az/en/haqqimizda/satinalmalar/musabiqelerin-elani/bank-terefinden-hp-serverlerin-satin-alinmasi-10122026","Aşkar edilib (UTC)":"2026-12-15"},{"ID":"adif-20261125","Başlıq":"34 ədəd kompüter və çap avadanlığı","Qurum/Mənbə":"Əmanətlərin Sığortalanması Fondu","Sektor":"Dövlət","Kateqoriya":"Kompüter və periferik","Uyğunluq":"Uyğundur","Status":"Rəsmi elan; 12:00","Dərc tarixi":"2026-11-25","Son tarix":"2026-12-21","URL":"https://adif.gov.az/az/sale/","Aşkar edilib (UTC)":"2026-12-15"},{"ID":"2026/AT/06079/V1","Başlıq":"Şəbəkə, server infrastrukturu və turniket avadanlığı","Qurum/Mənbə":"Azərbaycan Texnologiya Universiteti","Sektor":"Dövlət","Kateqoriya":"Server və şəbəkə","Uyğunluq":"Uyğundur","Status":"İkinci mənbə; qalan günlərdən hesablanıb","Dərc tarixi":"2026-12-08","Son tarix":"2026-12-30","URL":"https://gbaru.com/en/etender?page=7","Aşkar edilib (UTC)":"2026-12-15"},{"ID":"2026/AT/06105/V1","Başlıq":"Videonəzarət, səsyazma və giriş sistemlərinə texniki xidmət","Qurum/Mənbə":"Milli Məclis","Sektor":"Dövlət","Kateqoriya":"CCTV və rabitə","Uyğunluq":"Uyğundur","Status":"İkinci mənbə; qalan günlərdən hesablanıb","Dərc tarixi":"2026-12-10","Son tarix":"2027-01-05","URL":"https://gbaru.com/en/etender?page=7","Aşkar edilib (UTC)":"2026-12-15"},{"ID":"2026/AT/06106/V1","Başlıq":"Printer və skaner texniki xidməti","Qurum/Mənbə":"Milli Məclis","Sektor":"Dövlət","Kateqoriya":"Kompüter və periferik","Uyğunluq":"Uyğundur","Status":"İkinci mənbə; qalan günlərdən hesablanıb","Dərc tarixi":"2026-12-10","Son tarix":"2027-01-05","URL":"https://gbaru.com/en/etender?page=7","Aşkar edilib (UTC)":"2026-12-15"},{"ID":"2026/AT/06130/V1","Başlıq":"Uptime Institute Tier 2 Design sertifikatı","Qurum/Mənbə":"Mərkəzi Bank","Sektor":"Dövlət","Kateqoriya":"Server və şəbəkə","Uyğunluq":"Uyğundur","Status":"İkinci mənbə; qalan günlərdən hesablanıb","Dərc tarixi":"2026-12-11","Son tarix":"2027-01-11","URL":"https://gbaru.com/az/etender?page=10","Aşkar edilib (UTC)":"2026-12-15"}]
     from datetime import date
     today = date.today().isoformat()
     current = [r for r in found + st.session_state.manual if r.get("Son tarix","") >= today]
     show_unverified = st.sidebar.checkbox("Tarixi təsdiqlənməmiş keçidlər (arxiv daxil ola bilər)", value=False)
     all_rows = found + st.session_state.manual if show_unverified else current
-    frame = pd.DataFrame(all_rows)
+    frame = pd.DataFrame(all_rows).drop_duplicates(subset=['ID']).sort_values('Son tarix') if all_rows else pd.DataFrame()
     a,b,c,d = st.columns(4)
     a.metric("Göstərilən elan", len(all_rows))
     b.metric("IT uyğunluğu", sum(x.get("Uyğunluq") == "Uyğundur" for x in all_rows))
     c.metric("Əl ilə daxil edilən", len(st.session_state.manual))
     d.metric("Mənbə", len(SOURCES))
-    st.subheader("Tender axtarışı")
+    st.subheader("Market opportunities / Tender axtarışı")
     q = st.text_input("Açar söz, məhsul və ya təşkilat", placeholder="server, CCTV, Microsoft, firewall...")
     sector = st.selectbox("Sektor", ["Hamısı","Dövlət","Özəl sektor","Beynəlxalq"])
     only_it = st.checkbox("Yalnız IT uyğun olanlar", value=True)
@@ -57,6 +68,9 @@ if page == "Tender paneli":
             frame=frame[mask]
         if sector != "Hamısı": frame=frame[frame["Sektor"] == sector]
         if only_it: frame=frame[frame["Uyğunluq"] == "Uyğundur"]
+        cats = st.multiselect("Kateqoriya", sorted(frame["Kateqoriya"].unique().tolist()))
+        if cats: frame = frame[frame["Kateqoriya"].isin(cats)]
+        frame["Qalan gün"] = (pd.to_datetime(frame["Son tarix"], errors="coerce") - pd.Timestamp(today)).dt.days
         st.caption(f"{len(frame)} nəticə · rəqəmlər portalın canlı tender statistikası deyil")
         st.dataframe(frame, use_container_width=True, hide_index=True, column_config={"URL":st.column_config.LinkColumn("Elan mənbəyi")})
         out=io.BytesIO()
