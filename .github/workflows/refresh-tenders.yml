@@ -17,21 +17,32 @@ jobs:
     timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
       - name: Install collector dependencies
         run: pip install 'requests>=2.31,<3' 'beautifulsoup4>=4.12,<5'
-      - name: Refresh verified data
-        run: python sync_tenders.py
-      - name: Commit changed data only
+      - name: Refresh and push with concurrent-update protection
         run: |
-          git add tenders.json
-          if git diff --cached --quiet; then
-            echo "No material changes"
-            exit 0
-          fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "Refresh public tender data"
-          git push
+          for attempt in 1 2 3; do
+            # This is a disposable runner; start from the latest main.
+            git fetch origin main
+            git reset --hard FETCH_HEAD
+            python sync_tenders.py
+            git add tenders.json
+            if git diff --cached --quiet; then
+              echo "No material changes"
+              exit 0
+            fi
+            git commit -m "Refresh public tender data"
+            if git push origin HEAD:main; then
+              exit 0
+            fi
+            echo "Concurrent update; retrying from latest main ($attempt/3)"
+            sleep 5
+          done
+          exit 1
