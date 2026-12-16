@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-16T17:36:21+04:00",
+  "updated_at": "2026-12-16",
   "records": [
     {
       "ID": "2026/AT/06104/V1",
@@ -321,6 +321,23 @@
       "URL": "https://vtb.az/about-bank/information-centre/elanlar/bank-vtb-az-rbaycan-asc-kaspersky-anti-virus-v-kaspersky-manage-detection-response-expert-lisenziyalarinin-kaspersky-la/",
       "Aşkar edilib (UTC)": "2026-12-16",
       "Məlumat növü": "Rəsmi elan"
+    },
+    {
+      "ID": "2026/AT/05977/V1",
+      "Başlıq": "Kompüter aksesuarları, videomüşahidə və şəbəkə avadanlığının ehtiyat hissələri",
+      "Qurum/Mənbə": "Dövlət İmtahan Mərkəzi",
+      "Sektor": "Dövlət",
+      "Kateqoriya": "Kompüter və periferik, CCTV və rabitə, Server və şəbəkə",
+      "Uyğunluq": "Uyğundur",
+      "Status": "İkinci mənbədə aktiv; eTender-də yoxlayın",
+      "Dərc tarixi": "2026-11-27",
+      "Son tarix": "2026-12-18",
+      "Son saat": "15:20",
+      "İştirak son tarixi": "",
+      "URL": "https://gbaru.com/az/etender/362922",
+      "Aşkar edilib (UTC)": "2026-12-16",
+      "Məlumat növü": "İkinci mənbə",
+      "Ehtimal olunan məbləğ (AZN)": 455336
     }
   ]
 }
