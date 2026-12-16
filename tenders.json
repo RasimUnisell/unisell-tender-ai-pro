@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-16T13:39+00:00",
+  "updated_at": "2026-12-16T13:41+00:00",
   "records": [
     {
       "ID": "2026/AT/06104/V1",
@@ -696,6 +696,23 @@
       "Məlumat növü": "İkinci mənbə",
       "Aşkar edilib (UTC)": "2026-12-16",
       "Rəsmi portal keçidi": "https://etender.gov.az/main/competition/detail/363252"
+    },
+    {
+      "ID": "2026/AT/06079/V1",
+      "Başlıq": "Şəbəkə və server infrastrukturun yenilənməsi, turniket üçün avadanlıq alınması",
+      "Qurum/Mənbə": "\"AZƏRBAYCAN TEXNOLOGİYA UNİVERSİTETİ\" PUBLİK HÜQUQİ ŞƏXSİ",
+      "Sektor": "Dövlət",
+      "Kateqoriya": "Server və şəbəkə",
+      "Uyğunluq": "Uyğundur",
+      "Status": "İkinci mənbədə aktiv; eTender-də yoxlayın",
+      "Dərc tarixi": "2026-12-08",
+      "Son tarix": "2026-12-30",
+      "Son saat": "17:00",
+      "İştirak son tarixi": "",
+      "URL": "https://gbaru.com/en/etender/363168",
+      "Məlumat növü": "İkinci mənbə",
+      "Aşkar edilib (UTC)": "2026-12-16",
+      "Rəsmi portal keçidi": "https://etender.gov.az/main/competition/detail/363168"
     }
   ]
 }
