@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-16T16:29:05.934Z",
+  "updated_at": "2026-12-16T18:29:07.658Z",
   "records": [
     {
       "ID": "2026/AT/06104/V1",
@@ -76,7 +76,7 @@
       "Status": "İkinci mənbədə aktiv; eTender-də yoxlayın",
       "Dərc tarixi": "2026-12-10",
       "Son tarix": "2027-01-05",
-      "URL": "https://gbaru.com/en/etender?page=7",
+      "URL": "https://gbaru.com/ru/etender/363214",
       "Aşkar edilib (UTC)": "2026-12-15",
       "Son saat": "16:00",
       "İştirak son tarixi": "",
@@ -89,14 +89,14 @@
       "Sektor": "Dövlət",
       "Kateqoriya": "CCTV və rabitə",
       "Uyğunluq": "Uyğundur",
-      "Status": "Birbaşa elan və dəqiq son tarix təsdiqlənməyib",
+      "Status": "İkinci mənbədə aktiv; eTender-də yoxlayın",
       "Dərc tarixi": "2026-12-10",
-      "Son tarix": "",
-      "URL": "https://gbaru.com/en/etender?page=7",
+      "Son tarix": "2027-01-05",
+      "URL": "https://gbaru.com/ru/etender/363213",
       "Aşkar edilib (UTC)": "2026-12-15",
-      "Son saat": "",
+      "Son saat": "15:30",
       "İştirak son tarixi": "",
-      "Məlumat növü": "Yoxlanmalıdır"
+      "Məlumat növü": "İkinci mənbə"
     },
     {
       "ID": "2026/AT/06130/V1",
@@ -105,14 +105,14 @@
       "Sektor": "Dövlət",
       "Kateqoriya": "Server və şəbəkə",
       "Uyğunluq": "Uyğundur",
-      "Status": "Birbaşa elan və dəqiq son tarix təsdiqlənməyib",
+      "Status": "İkinci mənbədə aktiv; eTender-də yoxlayın",
       "Dərc tarixi": "2026-12-11",
-      "Son tarix": "",
-      "URL": "https://gbaru.com/az/etender?page=10",
+      "Son tarix": "2027-01-11",
+      "URL": "https://gbaru.com/en/etender/363262",
       "Aşkar edilib (UTC)": "2026-12-15",
-      "Son saat": "",
+      "Son saat": "17:00",
       "İştirak son tarixi": "",
-      "Məlumat növü": "Yoxlanmalıdır"
+      "Məlumat növü": "İkinci mənbə"
     },
     {
       "ID": "2026/AT/06156/V1",
@@ -729,6 +729,23 @@
       "URL": "https://minenergy.gov.az/az/elanlar/2027-ci-il-ucun-kartriclerin-satinalinmasina-dair-kotirovka-sorgusu-elan-edilir",
       "Məlumat növü": "Yoxlanmalıdır",
       "Aşkar edilib (UTC)": "2026-12-16"
+    },
+    {
+      "ID": "2026/AT/06178/V1",
+      "Başlıq": "Nəqliyyat vasitələrinin izlənilməsi üçün GPS trekerlərinə texniki xidmət",
+      "Qurum/Mənbə": "Aqrar Tədarük və Təchizat ASC",
+      "Sektor": "Dövlət",
+      "Kateqoriya": "CCTV və rabitə",
+      "Uyğunluq": "Uyğundur",
+      "Status": "İkinci mənbədə aktiv; təklif qəbulu 17.12.2026 15:00 başlayır; eTender-də yoxlayın",
+      "Dərc tarixi": "2026-12-16",
+      "Son tarix": "2027-01-11",
+      "Son saat": "16:00",
+      "İştirak son tarixi": "",
+      "URL": "https://gbaru.com/en/etender/363365",
+      "Məlumat növü": "İkinci mənbə",
+      "Aşkar edilib (UTC)": "2026-12-16",
+      "Ehtimal olunan məbləğ (AZN)": 8478
     }
   ]
 }
