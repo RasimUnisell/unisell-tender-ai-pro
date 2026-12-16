@@ -1,0 +1,37 @@
+name: Refresh public tenders
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['sync_tenders.py', '.github/workflows/refresh-tenders.yml']
+  schedule:
+    - cron: '23 * * * *'
+permissions:
+  contents: write
+concurrency:
+  group: unisell-tender-data
+  cancel-in-progress: false
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install collector dependencies
+        run: pip install 'requests>=2.31,<3' 'beautifulsoup4>=4.12,<5'
+      - name: Refresh verified data
+        run: python sync_tenders.py
+      - name: Commit changed data only
+        run: |
+          git add tenders.json
+          if git diff --cached --quiet; then
+            echo "No material changes"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Refresh public tender data"
+          git push
