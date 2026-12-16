@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-16T20:28:57.878Z",
+  "updated_at": "2026-12-16T22:29:00.300Z",
   "records": [
     {
       "ID": "2026/AT/06104/V1",
@@ -763,6 +763,23 @@
       "Məlumat növü": "İkinci mənbə",
       "Aşkar edilib (UTC)": "2026-12-16",
       "Ehtimal olunan məbləğ (AZN)": 164152
+    },
+    {
+      "ID": "azercosmos-20261208-server-gpu",
+      "Başlıq": "Server-GPU avadanlıqlarının satın alınması",
+      "Qurum/Mənbə": "Azərkosmos",
+      "Sektor": "Dövlət",
+      "Kateqoriya": "Server və şəbəkə",
+      "Uyğunluq": "Uyğundur",
+      "Status": "Rəsmi açıq tender; son vəziyyəti mənbədə yoxlayın",
+      "Dərc tarixi": "2026-12-08",
+      "Son tarix": "2026-12-23",
+      "Son saat": "16:00",
+      "İştirak son tarixi": "",
+      "URL": "https://azercosmos.az/az/media-center/news/server-gpu-avadanl-qlar-n-n-sat-n-al-nmas-na-dair-ac-q-tender",
+      "Məlumat növü": "Rəsmi elan",
+      "Aşkar edilib (UTC)": "2026-12-16",
+      "Ehtimal olunan məbləğ (AZN)": 350163.82
     }
   ]
 }
