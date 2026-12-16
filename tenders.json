@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-16T19:29:00.254Z",
+  "updated_at": "2026-12-16T20:28:57.878Z",
   "records": [
     {
       "ID": "2026/AT/06104/V1",
@@ -721,13 +721,13 @@
       "Sektor": "Dövlət",
       "Kateqoriya": "Kartric, toner və mürəkkəb",
       "Uyğunluq": "Uyğundur",
-      "Status": "Rəsmi elan 16.12.2026; son tarix və saat açıq axtarış nəticəsində təsdiqlənməyib; rəsmi tender nömrəsi məlum deyil",
+      "Status": "Rəsmi elan; təkliflərin son təqdim olunma vaxtı 07.01.2027 17:00",
       "Dərc tarixi": "2026-12-16",
-      "Son tarix": "",
-      "Son saat": "",
+      "Son tarix": "2027-01-07",
+      "Son saat": "17:00",
       "İştirak son tarixi": "",
       "URL": "https://minenergy.gov.az/az/elanlar/2027-ci-il-ucun-kartriclerin-satinalinmasina-dair-kotirovka-sorgusu-elan-edilir",
-      "Məlumat növü": "Yoxlanmalıdır",
+      "Məlumat növü": "Rəsmi elan",
       "Aşkar edilib (UTC)": "2026-12-16"
     },
     {
