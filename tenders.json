@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-16T18:29:07.658Z",
+  "updated_at": "2026-12-16T19:29:00.254Z",
   "records": [
     {
       "ID": "2026/AT/06104/V1",
@@ -746,6 +746,23 @@
       "Məlumat növü": "İkinci mənbə",
       "Aşkar edilib (UTC)": "2026-12-16",
       "Ehtimal olunan məbləğ (AZN)": 8478
+    },
+    {
+      "ID": "2026/AT/06047/V1",
+      "Başlıq": "İnformasiya texnologiyaları və digər avadanlıqların satın alınması",
+      "Qurum/Mənbə": "Rəqəmsal Tibbi Həllər MMC",
+      "Sektor": "Dövlət",
+      "Kateqoriya": "Kompüter və periferik, Server və şəbəkə",
+      "Uyğunluq": "Uyğundur",
+      "Status": "İkinci mənbədə aktiv; eTender-də yoxlayın",
+      "Dərc tarixi": "2026-12-07",
+      "Son tarix": "2026-12-28",
+      "Son saat": "16:01",
+      "İştirak son tarixi": "",
+      "URL": "https://gbaru.com/az/etender/363110",
+      "Məlumat növü": "İkinci mənbə",
+      "Aşkar edilib (UTC)": "2026-12-16",
+      "Ehtimal olunan məbləğ (AZN)": 164152
     }
   ]
 }
