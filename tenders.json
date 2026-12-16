@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-16T13:41+00:00",
+  "updated_at": "2026-12-16T16:29:05.934Z",
   "records": [
     {
       "ID": "2026/AT/06104/V1",
@@ -713,6 +713,22 @@
       "Məlumat növü": "İkinci mənbə",
       "Aşkar edilib (UTC)": "2026-12-16",
       "Rəsmi portal keçidi": "https://etender.gov.az/main/competition/detail/363168"
+    },
+    {
+      "ID": "minenergy-20261216-kartric",
+      "Başlıq": "2027-ci il üçün kartriclərin satınalınmasına dair kotirovka sorğusu",
+      "Qurum/Mənbə": "Energetika Nazirliyi",
+      "Sektor": "Dövlət",
+      "Kateqoriya": "Kartric, toner və mürəkkəb",
+      "Uyğunluq": "Uyğundur",
+      "Status": "Rəsmi elan 16.12.2026; son tarix və saat açıq axtarış nəticəsində təsdiqlənməyib; rəsmi tender nömrəsi məlum deyil",
+      "Dərc tarixi": "2026-12-16",
+      "Son tarix": "",
+      "Son saat": "",
+      "İştirak son tarixi": "",
+      "URL": "https://minenergy.gov.az/az/elanlar/2027-ci-il-ucun-kartriclerin-satinalinmasina-dair-kotirovka-sorgusu-elan-edilir",
+      "Məlumat növü": "Yoxlanmalıdır",
+      "Aşkar edilib (UTC)": "2026-12-16"
     }
   ]
 }
