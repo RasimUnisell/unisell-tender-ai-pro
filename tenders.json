@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-16",
+  "updated_at": "2026-12-16T17:36:21+04:00",
   "records": [
     {
       "ID": "2026/AT/06104/V1",
@@ -289,6 +289,38 @@
       "URL": "https://www.azericard.com/az/satinalma/wifi-sisteminin-tekmilleshdirilmesi",
       "Aşkar edilib (UTC)": "2026-12-16",
       "Məlumat növü": "Yoxlanmalıdır"
+    },
+    {
+      "ID": "vtb-20261210-axidian",
+      "Başlıq": "Axidian Access proqram təminatına üçillik texniki dəstək",
+      "Qurum/Mənbə": "Bank VTB Azərbaycan",
+      "Sektor": "Özəl sektor",
+      "Kateqoriya": "Kibertəhlükəsizlik, Proqram təminatı",
+      "Uyğunluq": "Uyğundur",
+      "Status": "Rəsmi elan; son vəziyyəti mənbədə yoxlayın",
+      "Dərc tarixi": "2026-12-10",
+      "Son tarix": "2026-12-17",
+      "Son saat": "12:00",
+      "İştirak son tarixi": "",
+      "URL": "https://vtb.az/about-bank/information-centre/elanlar/bank-vtb-az-rbaycan-asc-axidian-access-proqram-t-minati-uzr-texniki-d-st-yin-alinmasina-dair-qeyri-must-sna-huquqlarin-3-il-m/",
+      "Aşkar edilib (UTC)": "2026-12-16",
+      "Məlumat növü": "Rəsmi elan"
+    },
+    {
+      "ID": "vtb-20261207-kaspersky",
+      "Başlıq": "Kaspersky Anti-Virus və MDR Expert lisenziyalarının üçillik uzadılması",
+      "Qurum/Mənbə": "Bank VTB Azərbaycan",
+      "Sektor": "Özəl sektor",
+      "Kateqoriya": "Kibertəhlükəsizlik, Proqram təminatı",
+      "Uyğunluq": "Uyğundur",
+      "Status": "Dərc edilmiş müraciət müddəti bitib",
+      "Dərc tarixi": "2026-12-07",
+      "Son tarix": "2026-12-14",
+      "Son saat": "18:00",
+      "İştirak son tarixi": "",
+      "URL": "https://vtb.az/about-bank/information-centre/elanlar/bank-vtb-az-rbaycan-asc-kaspersky-anti-virus-v-kaspersky-manage-detection-response-expert-lisenziyalarinin-kaspersky-la/",
+      "Aşkar edilib (UTC)": "2026-12-16",
+      "Məlumat növü": "Rəsmi elan"
     }
   ]
 }
