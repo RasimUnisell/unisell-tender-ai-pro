@@ -2,6 +2,8 @@ import io
 import pandas as pd
 import streamlit as st
 from collector import collect_all, relevance
+from database import load_database, merge_rows, phase, BAKU
+from datetime import datetime, timedelta
 from sources import SOURCES, KEYWORDS, INDUSTRIES, PENDING_ORGANIZATIONS
 
 st.set_page_config(page_title="UNISELL TENDER AI PRO", page_icon="📡", layout="wide")
@@ -30,8 +32,8 @@ div[data-testid="stExpander"] {border-color:#40516a}
 </style>
 """, unsafe_allow_html=True)
 st.markdown('<div class="brand"><span>UNISELL / PROCUREMENT INTELLIGENCE</span><h1>TENDER AI PRO</h1><p>AZERBAIJAN · PROCUREMENT INTELLIGENCE</p></div>', unsafe_allow_html=True)
-st.caption("Açıq satınalma mənbələri üçün ödənişsiz kəşf və ilkin uyğunluq paneli · INTELLIGENCE · v0.5.1")
-st.warning("Diqqət: bu paneldəki avtomatik nəticələr yalnız namizəd elan keçidləridir. Aktivlik, tarix, məbləğ və uyğunluq rəsmi səhifədə yoxlanmalıdır. Ödənişli portallara giriş təmin edilmir.")
+st.caption("Açıq satınalma mənbələri üçün ödənişsiz kəşf və ilkin uyğunluq paneli · INTELLIGENCE · v0.6.0")
+st.warning("Rəsmi elanlar və ikinci mənbələr ayrılır. Son tarixlər Bakı vaxtı ilə yoxlanır; iştirakdan əvvəl mənbədə dəyişiklik və ləğv statusunu yoxlayın. Ödənişli portallara giriş təmin edilmir.")
 
 @st.cache_data(ttl=1800, show_spinner=False)
 def scan():
@@ -52,24 +54,34 @@ with st.sidebar:
 if page == "Tender paneli":
     with st.spinner("Açıq mənbələr yoxlanılır..."):
         found, statuses = scan()
-    found = found + [{"ID":"2026/AT/06104/V1","Başlıq":"2027-ci il üzrə server, kompüter, rabitə və proqram təminatına texniki xidmət","Qurum/Mənbə":"Dövlət Vergi Xidməti","Sektor":"Dövlət","Kateqoriya":"Server və şəbəkə, Proqram təminatı","Uyğunluq":"Uyğundur","Status":"İkinci mənbədə aktiv; rəsmi yoxlama tələb olunur","Dərc tarixi":"2026-12-10","Son tarix":"2027-01-12","URL":"https://gbaru.com/az/etender/363210","Aşkar edilib (UTC)":"2026-12-15"},{"ID":"afb-20261211","Başlıq":"Lenovo serverləri və Nutanix proqram təminatı üzrə illik texniki dəstək","Qurum/Mənbə":"AFB Bank","Sektor":"Özəl sektor","Kateqoriya":"Server və şəbəkə, Proqram təminatı","Uyğunluq":"Uyğundur","Status":"Sənəd qəbulu 18 dekabr 17:00; elan tarixi 21 dekabr göstərir, dəqiqləşdirin","Dərc tarixi":"2026-12-11","Son tarix":"2026-12-18","URL":"https://mail.banco.az/az/news/afb-bank-tender-elan-edir","Aşkar edilib (UTC)":"2026-12-15"}]
-    found += [{"ID":"abb-20261210","Başlıq":"HP serverlərin satın alınması","Qurum/Mənbə":"ABB","Sektor":"Özəl sektor","Kateqoriya":"Server və şəbəkə","Uyğunluq":"Uyğundur","Status":"Rəsmi elan; 15:00","Dərc tarixi":"2026-12-10","Son tarix":"2026-12-21","URL":"https://abb-bank.az/en/haqqimizda/satinalmalar/musabiqelerin-elani/bank-terefinden-hp-serverlerin-satin-alinmasi-10122026","Aşkar edilib (UTC)":"2026-12-15"},{"ID":"adif-20261125","Başlıq":"34 ədəd kompüter və çap avadanlığı","Qurum/Mənbə":"Əmanətlərin Sığortalanması Fondu","Sektor":"Dövlət","Kateqoriya":"Kompüter və periferik","Uyğunluq":"Uyğundur","Status":"Rəsmi elan; 12:00","Dərc tarixi":"2026-11-25","Son tarix":"2026-12-21","URL":"https://adif.gov.az/az/sale/","Aşkar edilib (UTC)":"2026-12-15"},{"ID":"2026/AT/06079/V1","Başlıq":"Şəbəkə, server infrastrukturu və turniket avadanlığı","Qurum/Mənbə":"Azərbaycan Texnologiya Universiteti","Sektor":"Dövlət","Kateqoriya":"Server və şəbəkə","Uyğunluq":"Uyğundur","Status":"İkinci mənbə; qalan günlərdən hesablanıb","Dərc tarixi":"2026-12-08","Son tarix":"2026-12-30","URL":"https://gbaru.com/en/etender?page=7","Aşkar edilib (UTC)":"2026-12-15"},{"ID":"2026/AT/06105/V1","Başlıq":"Videonəzarət, səsyazma və giriş sistemlərinə texniki xidmət","Qurum/Mənbə":"Milli Məclis","Sektor":"Dövlət","Kateqoriya":"CCTV və rabitə","Uyğunluq":"Uyğundur","Status":"İkinci mənbə; qalan günlərdən hesablanıb","Dərc tarixi":"2026-12-10","Son tarix":"2027-01-05","URL":"https://gbaru.com/en/etender?page=7","Aşkar edilib (UTC)":"2026-12-15"},{"ID":"2026/AT/06106/V1","Başlıq":"Printer və skaner texniki xidməti","Qurum/Mənbə":"Milli Məclis","Sektor":"Dövlət","Kateqoriya":"Kompüter və periferik","Uyğunluq":"Uyğundur","Status":"İkinci mənbə; qalan günlərdən hesablanıb","Dərc tarixi":"2026-12-10","Son tarix":"2027-01-05","URL":"https://gbaru.com/en/etender?page=7","Aşkar edilib (UTC)":"2026-12-15"},{"ID":"2026/AT/06130/V1","Başlıq":"Uptime Institute Tier 2 Design sertifikatı","Qurum/Mənbə":"Mərkəzi Bank","Sektor":"Dövlət","Kateqoriya":"Server və şəbəkə","Uyğunluq":"Uyğundur","Status":"İkinci mənbə; qalan günlərdən hesablanıb","Dərc tarixi":"2026-12-11","Son tarix":"2027-01-11","URL":"https://gbaru.com/az/etender?page=10","Aşkar edilib (UTC)":"2026-12-15"}]
-    for record in found + st.session_state.manual:
+    try:
+        database = load_database()
+    except (OSError, ValueError) as exc:
+        st.error(f"Tender bazası oxunmadı: {exc}")
+        st.stop()
+    st.caption("Bazanın son məlumat dəyişikliyi: " + database.get("updated_at", "məlum deyil"))
+    found = merge_rows(found, database["records"], st.session_state.manual)
+    for record in found:
         matches = relevance(record.get("Başlıq", ""))
         existing = [x.strip() for x in record.get("Kateqoriya", "").split(",") if x.strip() and x.strip() != "Digər"]
         if matches:
             record["Kateqoriya"] = ", ".join(dict.fromkeys(existing + matches))
             record["Uyğunluq"] = "Uyğundur"
-    from datetime import date
-    today = date.today().isoformat()
-    current = [r for r in found + st.session_state.manual if r.get("Son tarix","") >= today]
-    show_unverified = st.sidebar.checkbox("Tarixi təsdiqlənməmiş keçidlər (arxiv daxil ola bilər)", value=False)
-    all_rows = found + st.session_state.manual if show_unverified else current
+    now = datetime.now(BAKU)
+    today = now.date().isoformat()
+    for r in found:
+        r["Baza statusu"] = phase(r, now)
+    current = [r for r in found if r["Baza statusu"] == "Aktual — dərc edilmiş müddət"]
+    review = [r for r in found if r["Baza statusu"] == "Yoxlanmalıdır"]
+    archived = [r for r in found if r["Baza statusu"] == "Arxiv"]
+    view = st.sidebar.radio("Elan statusu", ["Aktual elanlar", "Yoxlanmalıdır", "Arxiv", "Hamısı"])
+    all_rows = {"Aktual elanlar":current, "Yoxlanmalıdır":review, "Arxiv":archived, "Hamısı":found}[view]
+    st.caption(f"{len(current)} aktual · {len(review)} yoxlanmalıdır · {len(archived)} arxiv")
     frame = pd.DataFrame(all_rows).drop_duplicates(subset=['ID']).sort_values('Son tarix') if all_rows else pd.DataFrame()
     a,b,c,d = st.columns(4)
     a.metric("Göstərilən elan", len(all_rows))
     b.metric("IT uyğunluğu", sum(x.get("Uyğunluq") == "Uyğundur" for x in all_rows))
-    c.metric("7 gün ərzində bitir", sum(today <= r.get("Son tarix","") <= (date.today() + __import__("datetime").timedelta(days=7)).isoformat() for r in current))
+    c.metric("7 gün ərzində bitir", sum(today <= r.get("Son tarix","") <= (now.date() + timedelta(days=7)).isoformat() for r in current))
     d.metric("Mənbə", len(SOURCES))
     st.subheader("Market opportunities / Tender axtarışı")
     search_col, sector_col = st.columns([2,1])
@@ -111,11 +123,11 @@ if page == "Tender paneli":
                 with st.container(border=True):
                     st.markdown("**" + str(item["Başlıq"]) + "**")
                     st.caption(str(item["Qurum/Mənbə"]) + " · " + str(item["Sektor"]))
-                    st.write("Son tarix:", item["Son tarix"], " | ", item["Prioritet"])
-                    st.caption(str(item["Status"]))
+                    st.write("Son tarix:", item["Son tarix"], item.get("Son saat", ""), " | ", item["Prioritet"])
+                    st.caption(str(item["Məlumat növü"]) + " · " + str(item["Status"]))
                     st.link_button("Mənbəni yoxla", item["URL"])
         with overview:
-            st.dataframe(frame, use_container_width=True, hide_index=True, column_order=["Prioritet","Başlıq","Qurum/Mənbə","Son tarix","Qalan gün","Sektor","Kateqoriya","Status","URL"], column_config={"URL":st.column_config.LinkColumn("Elan mənbəyi"),"Qalan gün":st.column_config.NumberColumn("Qalan gün",format="%d")})
+            st.dataframe(frame, use_container_width=True, hide_index=True, column_order=["Prioritet","Başlıq","Qurum/Mənbə","Dərc tarixi","Son tarix","Son saat","Qalan gün","Sektor","Kateqoriya","Məlumat növü","Baza statusu","Status","URL"], column_config={"URL":st.column_config.LinkColumn("Elan mənbəyi"),"Qalan gün":st.column_config.NumberColumn("Qalan gün",format="%d")})
 
         out=io.BytesIO()
         with pd.ExcelWriter(out, engine="openpyxl") as writer:
@@ -178,6 +190,6 @@ else:
 4. Excel faylını endirib komandanızla paylaşın.
 5. Dinamik və giriş tələb edən mənbələrə **Açıq mənbələr** bölməsindən keçin.
 
-**Məhdudiyyətlər:** Ödənişli Tender.az məlumatları, qapalı korporativ RFQ-lar, avtomatik Gmail göndərişi, qalıcı verilənlər bazası və gündəlik server-side toplama bu MVP-yə daxil deyil. Pulsuz Streamlit instansiyası yatıma keçə bilər.
+**Məhdudiyyətlər:** Ödənişli Tender.az məlumatları, qapalı korporativ RFQ-lar, avtomatik Gmail göndərişi, qapalı mənbələrin avtomatik oxunması dəstəklənmir. Açıq elanlar ayrıca JSON bazasında saxlanır və tarixə görə arxivləşdirilir. Pulsuz Streamlit instansiyası yatıma keçə bilər.
 """)
     st.markdown("**Açar söz kateqoriyaları:** " + ", ".join(KEYWORDS.keys()))
