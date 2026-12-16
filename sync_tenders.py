@@ -97,7 +97,12 @@ def parse_gbaru(soup,url):
     if not all((h,ident,deadline,pub)):
         return None
     title = clean(h.get_text(" ",strip=True))
-    org = s.split(title,1)[-1].split("Bids close in",1)[0].split("·",1)[0].strip()
+    after_id = s[ident.end():]
+    if title not in after_id:
+        return None
+    org = after_id.split(title,1)[1].split("Bids close in",1)[0].split("·",1)[0].strip()
+    if not org or len(org)>300 or "ETENDER Active" in org:
+        return None
     out = record(title,org,"Dövlət",url,parse_date(pub[1]),parse_date(deadline[1]),deadline[2],"İkinci mənbə","İkinci mənbədə aktiv; eTender-də yoxlayın",ident[1])
     if out:
         for a in soup.select("a[href]"):
