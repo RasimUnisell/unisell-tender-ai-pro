@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-16T22:29:00.300Z",
+  "updated_at": "2026-12-17T09:04+00:00",
   "records": [
     {
       "ID": "2026/AT/06104/V1",
@@ -780,6 +780,23 @@
       "Məlumat növü": "Rəsmi elan",
       "Aşkar edilib (UTC)": "2026-12-16",
       "Ehtimal olunan məbləğ (AZN)": 350163.82
+    },
+    {
+      "ID": "2026/AT/06183/V1",
+      "Başlıq": "Abşeron rayonu, Xırdalan şəhəri, 20-ci məhəllə, 5V ünvanında yerləşən qazanxananın qazlaşdırılması, qaz xətlərinin çəkilməsi və mövcud qaz şəbəkəsinə qoşulması xidmətlərinin alınması",
+      "Qurum/Mənbə": "\"DAŞINMAZ ƏMLAKIN DÖVLƏT KADASTRI VƏ REYESTRİ\" PUBLİK HÜQUQİ ŞƏXSİ",
+      "Sektor": "Dövlət",
+      "Kateqoriya": "Server və şəbəkə",
+      "Uyğunluq": "Uyğundur",
+      "Status": "İkinci mənbədə aktiv; eTender-də yoxlayın",
+      "Dərc tarixi": "2026-12-17",
+      "Son tarix": "2027-01-12",
+      "Son saat": "15:00",
+      "İştirak son tarixi": "",
+      "URL": "https://gbaru.com/en/etender/363381",
+      "Məlumat növü": "İkinci mənbə",
+      "Aşkar edilib (UTC)": "2026-12-17",
+      "Rəsmi portal keçidi": "https://etender.gov.az/main/competition/detail/363381"
     }
   ]
 }
