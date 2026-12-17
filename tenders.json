@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-17T09:04+00:00",
+  "updated_at": "2026-12-17T16:58+00:00",
   "records": [
     {
       "ID": "2026/AT/06104/V1",
@@ -797,6 +797,23 @@
       "Məlumat növü": "İkinci mənbə",
       "Aşkar edilib (UTC)": "2026-12-17",
       "Rəsmi portal keçidi": "https://etender.gov.az/main/competition/detail/363381"
+    },
+    {
+      "ID": "2026/AT/06199/V1",
+      "Başlıq": "Maliyyə Nazirliyinin Aparatı üzrə SERP (Müəssisə Resurslarının İdarə edilməsi) proqram təminatına abunəlik xidmətinin satın alınması",
+      "Qurum/Mənbə": "AZƏRBAYCAN RESPUBLİKASİNİN MALİYYƏ NAZİRLİYİ",
+      "Sektor": "Dövlət",
+      "Kateqoriya": "Proqram təminatı",
+      "Uyğunluq": "Uyğundur",
+      "Status": "İkinci mənbədə aktiv; eTender-də yoxlayın",
+      "Dərc tarixi": "2026-12-17",
+      "Son tarix": "2027-01-12",
+      "Son saat": "11:00",
+      "İştirak son tarixi": "",
+      "URL": "https://gbaru.com/en/etender/363415",
+      "Məlumat növü": "İkinci mənbə",
+      "Aşkar edilib (UTC)": "2026-12-17",
+      "Rəsmi portal keçidi": "https://etender.gov.az/main/competition/detail/363415"
     }
   ]
 }
