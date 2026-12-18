@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-18T13:13+00:00",
+  "updated_at": "2026-12-18T15:52+00:00",
   "records": [
     {
       "ID": "2026/AT/06104/V1",
@@ -831,6 +831,23 @@
       "Məlumat növü": "İkinci mənbə",
       "Aşkar edilib (UTC)": "2026-12-18",
       "Rəsmi portal keçidi": "https://etender.gov.az/main/competition/detail/363434"
+    },
+    {
+      "ID": "2026/AT/06215/V1",
+      "Başlıq": "Korporativ şəbəkə avadanlıqlarının və quraşdırılması xidmətlərinin alınması",
+      "Qurum/Mənbə": "NAXÇIVAN MUXTAR RESPUBLİKASININ ALİ MƏCLİSİ",
+      "Sektor": "Dövlət",
+      "Kateqoriya": "Server və şəbəkə",
+      "Uyğunluq": "Uyğundur",
+      "Status": "İkinci mənbədə aktiv; eTender-də yoxlayın",
+      "Dərc tarixi": "2026-12-18",
+      "Son tarix": "2027-01-14",
+      "Son saat": "15:00",
+      "İştirak son tarixi": "",
+      "URL": "https://gbaru.com/en/etender/363445",
+      "Məlumat növü": "İkinci mənbə",
+      "Aşkar edilib (UTC)": "2026-12-18",
+      "Rəsmi portal keçidi": "https://etender.gov.az/main/competition/detail/363445"
     }
   ]
 }
