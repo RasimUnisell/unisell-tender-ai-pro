@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-21T09:20+00:00",
+  "updated_at": "2026-12-21T11:59+00:00",
   "records": [
     {
       "ID": "2026/AT/06104/V1",
@@ -899,6 +899,74 @@
       "Məlumat növü": "İkinci mənbə",
       "Aşkar edilib (UTC)": "2026-12-21",
       "Rəsmi portal keçidi": "https://etender.gov.az/main/competition/detail/363469"
+    },
+    {
+      "ID": "2026/AT/06236/V1",
+      "Başlıq": "Mövcud virtual infrastruktur və digər zəruri lisenziyaların 1 illik müddətlərinin uzadılması",
+      "Qurum/Mənbə": "AZƏRBAYCAN RESPUBLİKASİNİN MALİYYƏ NAZİRLİYİ",
+      "Sektor": "Dövlət",
+      "Kateqoriya": "Proqram təminatı",
+      "Uyğunluq": "Uyğundur",
+      "Status": "İkinci mənbədə aktiv; eTender-də yoxlayın",
+      "Dərc tarixi": "2026-12-21",
+      "Son tarix": "2027-01-13",
+      "Son saat": "17:00",
+      "İştirak son tarixi": "",
+      "URL": "https://gbaru.com/en/etender/363477",
+      "Məlumat növü": "İkinci mənbə",
+      "Aşkar edilib (UTC)": "2026-12-21",
+      "Rəsmi portal keçidi": "https://etender.gov.az/main/competition/detail/363477"
+    },
+    {
+      "ID": "2026/AT/06233/V1",
+      "Başlıq": "İmtiyazlı girişlərin idarəedilməsi və veb tətbiqlərin təhlükəsizliyi həllərinin lisenziyalarının müddətlərinin 1 illik uzadılmasının satın alınması",
+      "Qurum/Mənbə": "AZƏRBAYCAN RESPUBLİKASİNİN MALİYYƏ NAZİRLİYİ",
+      "Sektor": "Dövlət",
+      "Kateqoriya": "Proqram təminatı",
+      "Uyğunluq": "Uyğundur",
+      "Status": "İkinci mənbədə aktiv; eTender-də yoxlayın",
+      "Dərc tarixi": "2026-12-21",
+      "Son tarix": "2027-01-13",
+      "Son saat": "17:00",
+      "İştirak son tarixi": "",
+      "URL": "https://gbaru.com/en/etender/363474",
+      "Məlumat növü": "İkinci mənbə",
+      "Aşkar edilib (UTC)": "2026-12-21",
+      "Rəsmi portal keçidi": "https://etender.gov.az/main/competition/detail/363474"
+    },
+    {
+      "ID": "2026/AT/06235/V1",
+      "Başlıq": "Elektron poçt sisteminin və əlaqəli idarəetmə vasitələrinin lisenziya müddətlərinin uzadılmasının satın alınması",
+      "Qurum/Mənbə": "AZƏRBAYCAN RESPUBLİKASİNİN MALİYYƏ NAZİRLİYİ",
+      "Sektor": "Dövlət",
+      "Kateqoriya": "Proqram təminatı",
+      "Uyğunluq": "Uyğundur",
+      "Status": "İkinci mənbədə aktiv; eTender-də yoxlayın",
+      "Dərc tarixi": "2026-12-21",
+      "Son tarix": "2027-01-13",
+      "Son saat": "17:00",
+      "İştirak son tarixi": "",
+      "URL": "https://gbaru.com/en/etender/363476",
+      "Məlumat növü": "İkinci mənbə",
+      "Aşkar edilib (UTC)": "2026-12-21",
+      "Rəsmi portal keçidi": "https://etender.gov.az/main/competition/detail/363476"
+    },
+    {
+      "ID": "2026/AT/06234/V1",
+      "Başlıq": "Şəbəkə təhlükəsizlik avadanlıqları üzrə əlavə avadanlıqların satın alınması",
+      "Qurum/Mənbə": "AZƏRBAYCAN RESPUBLİKASININ MƏRKƏZİ BANKI",
+      "Sektor": "Dövlət",
+      "Kateqoriya": "Server və şəbəkə, Kibertəhlükəsizlik",
+      "Uyğunluq": "Uyğundur",
+      "Status": "İkinci mənbədə aktiv; eTender-də yoxlayın",
+      "Dərc tarixi": "2026-12-21",
+      "Son tarix": "2027-01-14",
+      "Son saat": "17:00",
+      "İştirak son tarixi": "",
+      "URL": "https://gbaru.com/en/etender/363475",
+      "Məlumat növü": "İkinci mənbə",
+      "Aşkar edilib (UTC)": "2026-12-21",
+      "Rəsmi portal keçidi": "https://etender.gov.az/main/competition/detail/363475"
     }
   ]
 }
