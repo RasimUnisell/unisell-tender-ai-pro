@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-18T15:52+00:00",
+  "updated_at": "2026-12-21T09:20+00:00",
   "records": [
     {
       "ID": "2026/AT/06104/V1",
@@ -848,6 +848,57 @@
       "Məlumat növü": "İkinci mənbə",
       "Aşkar edilib (UTC)": "2026-12-18",
       "Rəsmi portal keçidi": "https://etender.gov.az/main/competition/detail/363445"
+    },
+    {
+      "ID": "2026/AT/06224/V1",
+      "Başlıq": "Kartriclərin satın alınması",
+      "Qurum/Mənbə": "AZƏRBAYCAN RESPUBLİKASİNİN MALİYYƏ NAZİRLİYİ",
+      "Sektor": "Dövlət",
+      "Kateqoriya": "Kartric, toner və mürəkkəb",
+      "Uyğunluq": "Uyğundur",
+      "Status": "İkinci mənbədə aktiv; eTender-də yoxlayın",
+      "Dərc tarixi": "2026-12-21",
+      "Son tarix": "2027-01-13",
+      "Son saat": "13:00",
+      "İştirak son tarixi": "",
+      "URL": "https://gbaru.com/en/etender/363461",
+      "Məlumat növü": "İkinci mənbə",
+      "Aşkar edilib (UTC)": "2026-12-21",
+      "Rəsmi portal keçidi": "https://etender.gov.az/main/competition/detail/363461"
+    },
+    {
+      "ID": "2026/AT/06227/V1",
+      "Başlıq": "\"Xəzinədarlıq İnformasiya İdarəetmə Sistemi\"nin (XİİS) təhlükəsizliyini təmin edən təhlükəsizlik və hadisələrin monitorinqi həlləri lisenziyaların müddətlərinin uzadılması",
+      "Qurum/Mənbə": "AZƏRBAYCAN RESPUBLİKASİNİN MALİYYƏ NAZİRLİYİ",
+      "Sektor": "Dövlət",
+      "Kateqoriya": "Kompüter və periferik, Proqram təminatı, Kibertəhlükəsizlik",
+      "Uyğunluq": "Uyğundur",
+      "Status": "İkinci mənbədə aktiv; eTender-də yoxlayın",
+      "Dərc tarixi": "2026-12-21",
+      "Son tarix": "2027-01-13",
+      "Son saat": "13:00",
+      "İştirak son tarixi": "",
+      "URL": "https://gbaru.com/en/etender/363464",
+      "Məlumat növü": "İkinci mənbə",
+      "Aşkar edilib (UTC)": "2026-12-21",
+      "Rəsmi portal keçidi": "https://etender.gov.az/main/competition/detail/363464"
+    },
+    {
+      "ID": "2026/AT/06230/V1",
+      "Başlıq": "Təsərrüfat, katriclərin və dəftərxana ləvazimatlarının satın alınması",
+      "Qurum/Mənbə": "AZƏRBAYCAN RESPUBLİKASI ƏDLİYYƏ NAZİRLİYİ",
+      "Sektor": "Dövlət",
+      "Kateqoriya": "Kartric, toner və mürəkkəb",
+      "Uyğunluq": "Uyğundur",
+      "Status": "İkinci mənbədə aktiv; eTender-də yoxlayın",
+      "Dərc tarixi": "2026-12-21",
+      "Son tarix": "2027-01-14",
+      "Son saat": "17:00",
+      "İştirak son tarixi": "",
+      "URL": "https://gbaru.com/en/etender/363469",
+      "Məlumat növü": "İkinci mənbə",
+      "Aşkar edilib (UTC)": "2026-12-21",
+      "Rəsmi portal keçidi": "https://etender.gov.az/main/competition/detail/363469"
     }
   ]
 }
