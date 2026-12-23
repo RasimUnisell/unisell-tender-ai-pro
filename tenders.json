@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-21T13:23+00:00",
+  "updated_at": "2026-12-23T11:57+00:00",
   "records": [
     {
       "ID": "2026/AT/06104/V1",
@@ -984,6 +984,23 @@
       "Məlumat növü": "İkinci mənbə",
       "Aşkar edilib (UTC)": "2026-12-21",
       "Rəsmi portal keçidi": "https://etender.gov.az/main/competition/detail/363485"
+    },
+    {
+      "ID": "2026/AT/06240/V1",
+      "Başlıq": "Videomüşahidə və girişə nəzarət sistemlərinin satın alınması",
+      "Qurum/Mənbə": "\"DÖVLƏT MÜLKİ AVİASİYA AGENTLİYİ\" PUBLİK HÜQUQİ ŞƏXSİ",
+      "Sektor": "Dövlət",
+      "Kateqoriya": "CCTV və rabitə",
+      "Uyğunluq": "Uyğundur",
+      "Status": "İkinci mənbədə aktiv; eTender-də yoxlayın",
+      "Dərc tarixi": "2026-12-21",
+      "Son tarix": "2027-01-14",
+      "Son saat": "17:30",
+      "İştirak son tarixi": "",
+      "URL": "https://gbaru.com/en/etender/363484",
+      "Məlumat növü": "İkinci mənbə",
+      "Aşkar edilib (UTC)": "2026-12-23",
+      "Rəsmi portal keçidi": "https://etender.gov.az/main/competition/detail/363484"
     }
   ]
 }
