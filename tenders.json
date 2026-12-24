@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-23T11:57+00:00",
+  "updated_at": "2026-12-24T11:07+00:00",
   "records": [
     {
       "ID": "2026/AT/06104/V1",
@@ -1001,6 +1001,23 @@
       "Məlumat növü": "İkinci mənbə",
       "Aşkar edilib (UTC)": "2026-12-23",
       "Rəsmi portal keçidi": "https://etender.gov.az/main/competition/detail/363484"
+    },
+    {
+      "ID": "2026/AT/06255/V1",
+      "Başlıq": "Dövlət Dəniz və Liman Agentliyinin (DDLA) nəzarətində olan liman məntəqələrində müşahidə sisteminin quraşdırılmasının satın alınması",
+      "Qurum/Mənbə": "\"DÖVLƏT DƏNİZ VƏ LİMAN AGENTLİYİ\" PUBLİK HÜQUQİ ŞƏXSİ",
+      "Sektor": "Dövlət",
+      "Kateqoriya": "CCTV və rabitə",
+      "Uyğunluq": "Uyğundur",
+      "Status": "İkinci mənbədə aktiv; eTender-də yoxlayın",
+      "Dərc tarixi": "2026-12-22",
+      "Son tarix": "2027-01-15",
+      "Son saat": "16:01",
+      "İştirak son tarixi": "",
+      "URL": "https://gbaru.com/en/etender/363510",
+      "Məlumat növü": "İkinci mənbə",
+      "Aşkar edilib (UTC)": "2026-12-24",
+      "Rəsmi portal keçidi": "https://etender.gov.az/main/competition/detail/363510"
     }
   ]
 }
