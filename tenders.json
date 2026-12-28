@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-25T09:02+00:00",
+  "updated_at": "2026-12-28T11:10+00:00",
   "records": [
     {
       "ID": "2026/AT/06104/V1",
@@ -1035,6 +1035,23 @@
       "Məlumat növü": "İkinci mənbə",
       "Aşkar edilib (UTC)": "2026-12-25",
       "Rəsmi portal keçidi": "https://etender.gov.az/main/competition/detail/363473"
+    },
+    {
+      "ID": "2026/AT/06253/V1",
+      "Başlıq": "Xəzər rayonu ərazsisində yerləşən Dendrologiya parkının xarici elektrik şəbəkəsinin çəkilməsinin satın alınması",
+      "Qurum/Mənbə": "\"BAKI ŞƏHƏR ƏSASLI TİKİNTİ VƏ TƏMİR\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+      "Sektor": "Dövlət",
+      "Kateqoriya": "Server və şəbəkə",
+      "Uyğunluq": "Uyğundur",
+      "Status": "İkinci mənbədə aktiv; eTender-də yoxlayın",
+      "Dərc tarixi": "2026-12-22",
+      "Son tarix": "2027-01-18",
+      "Son saat": "11:53",
+      "İştirak son tarixi": "",
+      "URL": "https://gbaru.com/en/etender/363504",
+      "Məlumat növü": "İkinci mənbə",
+      "Aşkar edilib (UTC)": "2026-12-28",
+      "Rəsmi portal keçidi": "https://etender.gov.az/main/competition/detail/363504"
     }
   ]
 }
