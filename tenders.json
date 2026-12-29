@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-28T15:05+00:00",
+  "updated_at": "2026-12-29T13:19+00:00",
   "records": [
     {
       "ID": "2026/AT/06104/V1",
@@ -1086,6 +1086,23 @@
       "Məlumat növü": "İkinci mənbə",
       "Aşkar edilib (UTC)": "2026-12-28",
       "Rəsmi portal keçidi": "https://etender.gov.az/main/competition/detail/363550"
+    },
+    {
+      "ID": "2026/AT/06306/V1",
+      "Başlıq": "Şəbəkə marşrutlaşdırıcısı (Router) avadanlığının satınalınması",
+      "Qurum/Mənbə": "AZƏRBAYCAN RESPUBLİKASI DÖVLƏT GÖMRÜK KOMİTƏSİNİN \"AZƏRTERMİNALKOMPLEKS\" BİRLİYİ",
+      "Sektor": "Dövlət",
+      "Kateqoriya": "Server və şəbəkə",
+      "Uyğunluq": "Uyğundur",
+      "Status": "İkinci mənbədə aktiv; eTender-də yoxlayın",
+      "Dərc tarixi": "2026-12-25",
+      "Son tarix": "2027-01-21",
+      "Son saat": "17:00",
+      "İştirak son tarixi": "",
+      "URL": "https://gbaru.com/en/etender/363604",
+      "Məlumat növü": "İkinci mənbə",
+      "Aşkar edilib (UTC)": "2026-12-29",
+      "Rəsmi portal keçidi": "https://etender.gov.az/main/competition/detail/363604"
     }
   ]
 }
